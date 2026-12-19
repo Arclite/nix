@@ -31,6 +31,8 @@
       "com.apple.trackpad.scaling" = 2.0; # tracking speed
     };
 
+    universalaccess.reduceMotion = true;
+
     # Per-app settings.
     CustomUserPreferences = {
       # Holding a key in Emacs repeats it instead of showing the accent picker.
