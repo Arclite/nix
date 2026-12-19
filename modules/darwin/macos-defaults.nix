@@ -38,6 +38,13 @@
     };
   };
 
+  # Caps Lock acts as Control, on every keyboard (built-in and external).
+  # Applied with `hidutil` on rebuild and again at every boot.
+  system.keyboard = {
+    enableKeyMapping = true;
+    remapCapsLockToControl = true;
+  };
+
   # Touch ID for sudo, via /etc/pam.d/sudo_local (survives macOS updates).
   security.pam.services.sudo_local.touchIdAuth = true;
 }
