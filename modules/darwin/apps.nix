@@ -67,8 +67,10 @@
       # Development
       "claude"
       "dash"
+      "grok-bot"
       "hex-fiend"
       "proxyman"
+      "rex-app"
       "sf-symbols"
       "wwdc"
       "zed"
