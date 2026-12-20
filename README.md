@@ -59,15 +59,25 @@ cd ~/.config/nix-darwin
 For a Mac that isn't in `flake.nix` yet, see [Adding another Mac](#adding-another-mac) first.
 
 ### 6. First build (bootstrap)
+First, give the terminal app you're using (e.g. Terminal) these permissions in System Settings → Privacy & Security. Without them, parts of the build fail with "Operation not permitted":
+- **App Management:** lets the build update apps that are already installed (e.g. an App Store app that's out of date).
+- **Full Disk Access:** lets it write protected settings, such as the accessibility ones.
+
 `darwin-rebuild` isn't installed yet, so run it straight from nix-darwin, naming the host explicitly:
 ```sh
-sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/.config/nix-darwin#m5-pro
+sudo -H nix run nix-darwin/master#darwin-rebuild -- switch --flake ~/.config/nix-darwin#m5-pro
 ```
+(`-H` gives root its own home folder. Without it, Nix warns that `$HOME` "is not owned by you"; that warning is harmless.)
+
 This takes a while. It installs Homebrew, every cask and App Store app, the CLI tools, fonts and macOS settings, and **sets the computer's hostname** to `m5-pro`.
 
-- If it stops with *"Unexpected files in /etc"*, rename the files it lists and run the command again, e.g.
-  `sudo mv /etc/zshrc /etc/zshrc.before-nix-darwin` (same for `/etc/bashrc` or others it names).
+- If it stops with *"Unexpected files in /etc"*, rename the files it lists and run the command again:
+  - `/etc/nix/nix.custom.conf` was created by the Determinate installer; the flake now manages it. Check it first with `cat /etc/nix/nix.custom.conf`. If it's empty or only comments, rename it:
+    `sudo mv /etc/nix/nix.custom.conf /etc/nix/nix.custom.conf.before-nix-darwin`.
+    If it has real settings, move them into `determinateNix.customSettings` in `modules/darwin/common.nix` first.
+  - Others (e.g. `/etc/zshrc`, `/etc/bashrc`): `sudo mv /etc/zshrc /etc/zshrc.before-nix-darwin`.
 - Some casks prompt for your password or for permission to install a system extension or helper (Loopback, Tailscale, Proxyman). Approve these in System Settings → Privacy & Security.
+- If the build fails partway (e.g. one app won't install), whatever came before the failure is already applied. Fix the cause and run the same command again; it only does what's left.
 
 Open a new terminal afterwards. From now on, rebuild with the regular command (see [Day to day](#day-to-day)).
 
@@ -155,7 +165,7 @@ All commands are run from `~/.config/nix-darwin`.
 
 ### Apply changes
 ```sh
-sudo darwin-rebuild switch --flake .
+sudo -H darwin-rebuild switch --flake .
 ```
 With no `#name`, the flake entry matching this Mac's hostname is used. Commit your changes; `flake.lock` too.
 
@@ -179,7 +189,7 @@ Notes:
 ### Update everything
 ```sh
 nix flake update              # nixpkgs, nix-darwin, Homebrew taps, …
-sudo darwin-rebuild switch --flake .
+sudo -H darwin-rebuild switch --flake .
 git commit -am "Update flake.lock"
 ```
 To update only one input: `nix flake update nixpkgs` (or `homebrew-cask`, etc.).
@@ -189,8 +199,8 @@ Before a big update: `darwin-rebuild changelog` lists breaking changes in nix-da
 ### Roll back
 ```sh
 darwin-rebuild --list-generations
-sudo darwin-rebuild --rollback              # previous generation
-sudo darwin-rebuild --switch-generation 42  # a specific one
+sudo -H darwin-rebuild --rollback            # previous generation
+sudo -H darwin-rebuild --switch-generation 42 # a specific one
 ```
 Or `git revert` the change and rebuild.
 Rollback restores Nix-provided packages and settings exactly. Homebrew isn't versioned by Nix: casks removed by the bad change get reinstalled, but at the current version.
