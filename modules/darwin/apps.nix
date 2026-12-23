@@ -71,6 +71,7 @@
       "hex-fiend"
       "proxyman"
       "rex-app"
+      "sidequest"
       "sf-symbols"
       "wwdc"
       "zed"
