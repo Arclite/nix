@@ -1,4 +1,4 @@
-# Command-line tools, all from nixpkgs (plus one local package).
+# Command-line tools, all from nixpkgs (plus a few local packages).
 # Installed system-wide into /run/current-system/sw/bin.
 # Language toolchains (Swift, Node, Rust, …) are NOT here: mise manages them per project.
 { pkgs, ... }:
@@ -31,6 +31,7 @@
     watchman
     xcbeautify
     (callPackage ../../pkgs/xcode-build-server.nix { })
+    (callPackage ../../pkgs/flowdeck.nix { })
 
     # Misc
     gh
