@@ -15,6 +15,15 @@
   # reading `darwin-rebuild changelog`.
   system.stateVersion = 7;
 
+  # Buildkite VMs, started by hand with `ci-vms start`. See CI-README.md.
+  services.ci-vms = {
+    enable = true;
+    vms = {
+      ci-1 = { };
+      ci-2 = { };
+    };
+  };
+
   # Host-only extras go here, e.g.:
   # homebrew.casks = [ "some-app-only-on-this-mac" ];
 }
