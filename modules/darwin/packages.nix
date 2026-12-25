@@ -33,8 +33,14 @@
     (callPackage ../../pkgs/xcode-build-server.nix { })
     (callPackage ../../pkgs/flowdeck.nix { })
 
-    # Misc
+    # Other development
+    claude-code
+    duckdb
     gh
+    git-lfs
+    git-xet
+
+    # Misc
     powershell
     starship
     wabt
