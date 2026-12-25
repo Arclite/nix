@@ -69,6 +69,7 @@
 
         ci = mkCi "ci"; # the CI Mac mini
         ci-vm = mkCi "ci-vm"; # inside every CI VM
+        m1-studio = mkCi "m1-studio";
       };
     };
 }

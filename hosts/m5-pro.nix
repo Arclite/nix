@@ -19,8 +19,8 @@
   services.ci-vms = {
     enable = true;
     vms = {
-      ci-1 = { };
-      ci-2 = { };
+      m5-pro-ci-1 = { };
+      m5-pro-ci-2 = { };
     };
   };
 
