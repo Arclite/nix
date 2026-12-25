@@ -4,7 +4,9 @@
 { config, lib, pkgs, ... }:
 let
   cfg = config.services.ci-vms;
-  home = config.users.users.${config.system.primaryUser}.home;
+  user = config.system.primaryUser;
+  # Hosts don't have to declare the account, so fall back to the usual place.
+  home = config.users.users.${user}.home or "/Users/${user}";
   state = "${home}/.local/state/ci-vms";
   names = lib.attrNames cfg.vms;
   tart = lib.getExe cfg.package;
