@@ -22,10 +22,14 @@ modules/darwin/
   apps.nix                   nixpkgs GUI apps, Homebrew casks, App Store apps
   macos-defaults.nix         Dock, Finder, trackpad, appearance, Touch ID for sudo
   fonts.nix                  fonts
+modules/ci/                  Buildkite agent and CI VMs (see CI-README.md)
 pkgs/                        small local packages not in nixpkgs
+scripts/                     builds the CI VM image
 ```
 
-Every Mac gets all of `modules/darwin` plus its own `hosts/<hostname>.nix`. Lists (packages, casks) from both are combined; a host file can add to them. For a single value that should differ on one Mac, mark the shared one `lib.mkDefault` or override it in the host file with `lib.mkForce`.
+CI Macs and VMs are set up separately: see [CI-README.md](CI-README.md).
+
+Every other Mac gets all of `modules/darwin` plus its own `hosts/<hostname>.nix`. Lists (packages, casks) from both are combined; a host file can add to them. For a single value that should differ on one Mac, mark the shared one `lib.mkDefault` or override it in the host file with `lib.mkForce`.
 
 ---
 

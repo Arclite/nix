@@ -32,7 +32,7 @@
   outputs =
     inputs@{ self, nix-darwin, ... }:
     let
-      # Every Mac gets the shared modules plus its own hosts/<hostname>.nix.
+      # Every personal Mac gets the shared modules plus its own hosts/<hostname>.nix.
       mkHost =
         hostname:
         nix-darwin.lib.darwinSystem {
@@ -50,11 +50,25 @@
             }
           ];
         };
+
+      # CI Macs and VMs get only modules/ci and their own hosts/<name>.nix.
+      # See CI-README.md.
+      mkCi =
+        name:
+        nix-darwin.lib.darwinSystem {
+          modules = [
+            ./modules/ci
+            ./hosts/${name}.nix
+          ];
+        };
     in
     {
       # To add a Mac: create hosts/<hostname>.nix and add a line here.
       darwinConfigurations = {
         m5-pro = mkHost "m5-pro";
+
+        ci = mkCi "ci"; # the CI Mac mini
+        ci-vm = mkCi "ci-vm"; # inside every CI VM
       };
     };
 }
